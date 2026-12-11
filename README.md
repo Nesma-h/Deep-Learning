@@ -1,0 +1,11 @@
+# Deep-Learning
+
+Practice work from a deep learning course. Each project lives in its own folder with its own README, and the root README is only here to point at them.
+
+## Intel Image Classification
+
+`Intel-Image-Classification/` - image classification on the [Kaggle Intel Image Classification dataset](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) (buildings, forest, glacier, mountain, sea, street). The notebook trains a custom CNN, compares it with MobileNetV2 transfer learning, and uses Grad-CAM to show which regions of an image pushed a prediction. Details: `Intel-Image-Classification/README.md`.
+
+## AG News Topic Classification
+
+`Task 3&4/` - sorting English news text into four topics. It compares classical models (TF-IDF with Linear SVM, Naive Bayes) against recurrent neural networks on the same 16,000 training articles and the full 7,600 article test set. The best model, TF-IDF + Linear SVM at 90.4% test accuracy, is served through a Streamlit app that also shows model decision scores. Setup and results: `Task 3&4/README.md`.
