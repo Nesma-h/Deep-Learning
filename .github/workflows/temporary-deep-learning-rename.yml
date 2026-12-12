@@ -1,0 +1,45 @@
+name: Temporary Deep-Learning rename
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Rename project folders and update README
+        run: |
+          set -euo pipefail
+          git config user.name "Nesma Hesham"
+          git config user.email "nesmaahh1@gmail.com"
+          git mv 'Task 3&4' AG-News-Topic-Classification-NLP
+          git mv 'Task 2' Fashion-MNIST-CycleGAN-GAN
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          text = p.read_text()
+          text = text.replace("`Task 3&4/`", "`AG-News-Topic-Classification-NLP/`")
+          text = text.replace("`Task 3&4/README.md`", "`AG-News-Topic-Classification-NLP/README.md`")
+          marker = "\n\n## AutoEncoder\n"
+          section = "\n\n## Fashion-MNIST and Footwear GANs\n\n`Fashion-MNIST-CycleGAN-GAN/` - two image-generation projects: a conditional GAN for Fashion-MNIST and a CycleGAN for translating between footwear categories. Notebooks: `Fashion-MNIST-CycleGAN-GAN/Conditional GAN FashionMNIST.ipynb` and `Fashion-MNIST-CycleGAN-GAN/cyclegan-footwear.ipynb`.\n"
+          if marker not in text:
+              raise SystemExit("README insertion point missing")
+          text = text.replace(marker, section + marker)
+          p.write_text(text)
+          project_readme = Path("AG-News-Topic-Classification-NLP/README.md")
+          project_readme.write_text(project_readme.read_text().replace("AG-News-Topic-Classification/", "AG-News-Topic-Classification-NLP/"))
+          PY
+          if grep -R -n -E 'Task 3&4/|Task 2/|Fashion-MNIST-CycleGAN-Footwear-GAN' --exclude='*.ipynb' .; then
+            exit 1
+          fi
+          git add -A
+          git diff --cached --stat
+          git commit -m "Rename course project folders"
+          test "$(git log -1 --format='%an <%ae>')" = "Nesma Hesham <nesmaahh1@gmail.com>"
+          git push origin HEAD:main
