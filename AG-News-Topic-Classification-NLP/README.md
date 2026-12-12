@@ -185,7 +185,7 @@ flowchart TD
 ## Repository Structure
 
 ```text
-AG-News-Topic-Classification/
+AG-News-Topic-Classification-NLP/
 ├── AG_News_Topic_Classification.ipynb   # Experiments, training and evaluation
 ├── app.py                             # Streamlit application
 ├── README.md                          # Project documentation

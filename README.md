@@ -8,7 +8,12 @@ Practice work from a deep learning course. Each project lives in its own folder 
 
 ## AG News Topic Classification
 
-`Task 3&4/` - sorting English news text into four topics. It compares classical models (TF-IDF with Linear SVM, Naive Bayes) against recurrent neural networks on the same 16,000 training articles and the full 7,600 article test set. The best model, TF-IDF + Linear SVM at 90.4% test accuracy, is served through a Streamlit app that also shows model decision scores. Setup and results: `Task 3&4/README.md`.
+`AG-News-Topic-Classification-NLP/` - sorting English news text into four topics. It compares classical models (TF-IDF with Linear SVM, Naive Bayes) against recurrent neural networks on the same 16,000 training articles and the full 7,600 article test set. The best model, TF-IDF + Linear SVM at 90.4% test accuracy, is served through a Streamlit app that also shows model decision scores. Setup and results: `AG-News-Topic-Classification-NLP/README.md`.
+
+
+## Fashion-MNIST and Footwear GANs
+
+`Fashion-MNIST-CycleGAN-GAN/` - two image-generation projects: a conditional GAN for Fashion-MNIST and a CycleGAN for translating between footwear categories. Notebooks: `Fashion-MNIST-CycleGAN-GAN/Conditional GAN FashionMNIST.ipynb` and `Fashion-MNIST-CycleGAN-GAN/cyclegan-footwear.ipynb`.
 
 
 ## AutoEncoder
