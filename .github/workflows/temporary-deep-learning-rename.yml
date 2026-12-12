@@ -35,7 +35,7 @@ jobs:
           project_readme = Path("AG-News-Topic-Classification-NLP/README.md")
           project_readme.write_text(project_readme.read_text().replace("AG-News-Topic-Classification/", "AG-News-Topic-Classification-NLP/"))
           PY
-          if grep -R -n -E 'Task 3&4/|Task 2/|Fashion-MNIST-CycleGAN-Footwear-GAN' --exclude='*.ipynb' .; then
+          if grep -R -n -E 'Task 3&4/|Task 2/|Fashion-MNIST-CycleGAN-Footwear-GAN' --exclude='*.ipynb' --exclude-dir=.github .; then
             exit 1
           fi
           git add -A
